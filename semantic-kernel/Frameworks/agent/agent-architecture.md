@@ -2,9 +2,9 @@
 title: Semantic Kernel Agent Architecture
 description: An overview of the architecture of the Semantic Kernel Agent Framework and how it aligns with core Semantic Kernel features.
 zone_pivot_groups: programming-languages
-author: crickman
+author: sdgilley
 ms.topic: tutorial
-ms.author: crickman
+ms.author: sgilley
 ms.date: 09/13/2024
 ms.service: semantic-kernel
 ---
