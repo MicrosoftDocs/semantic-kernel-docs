@@ -2,9 +2,9 @@
 title: Plugins in Semantic Kernel
 description: Learn how to use AI plugins in Semantic Kernel
 zone_pivot_groups: programming-languages
-author: sophialagerkranspandey
+author: sdgilley
 ms.topic: article
-ms.author: sopand
+ms.author: sgilley
 ms.date: 07/12/2023
 ms.service: semantic-kernel
 ---
