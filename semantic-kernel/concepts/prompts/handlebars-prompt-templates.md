@@ -2,9 +2,9 @@
 title: Using the Handlebars prompt template language 
 description: Learn how to use the Handlebars prompt template language with Semantic Kernel.
 zone_pivot_groups: programming-languages
-author: markwallace
+author: sdgilley
 ms.topic: article
-ms.author: markwallace
+ms.author: sgilley
 ms.date: 10/23/2024
 ms.service: semantic-kernel
 ---
