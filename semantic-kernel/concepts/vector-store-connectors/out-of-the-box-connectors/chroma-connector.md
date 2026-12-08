@@ -5,7 +5,7 @@ zone_pivot_groups: programming-languages
 author: eavanvalkenburg
 ms.topic: article
 ms.author: edvan
-ms.date: 02/26/2025
+ms.date: 12/07/2026
 ms.service: semantic-kernel
 ---
 
@@ -18,7 +18,7 @@ ms.service: semantic-kernel
 
 ## Overview
 
-The Chroma Vector Store connector can be used to access and manage data in Chroma and Chroma Cloud. The connector is provided by the [.NET Community Toolkit](https://github.com/CommunityToolkit/AI) and is built on the [ChromaDotNet.Client](https://www.nuget.org/packages/ChromaDotNet.Client) library. The connector has the following characteristics.
+The Chroma Vector Store connector can be used to access and manage data in Chroma, on a single node or as distributed Chroma, the engine behind Chroma Cloud. The connector is provided by the [.NET Community Toolkit](https://github.com/CommunityToolkit/AI) and is built on the [ChromaDotNet.Client](https://www.nuget.org/packages/ChromaDotNet.Client) library. The connector has the following characteristics.
 
 | Feature Area                          | Support                                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -33,7 +33,7 @@ The Chroma Vector Store connector can be used to access and manage data in Chrom
 | IsIndexed supported?                  | Yes (all data properties can be used in filters, so the setting has no effect)                                                                                           |
 | IsFullTextIndexed supported?          | Yes (string properties only)                                                                                                                                             |
 | StorageName supported?                | Yes                                                                                                                                                                      |
-| HybridSearch supported?               | Yes (Chroma Cloud only, requires a full-text indexed string property)                                                                                                    |
+| HybridSearch supported?               | Yes, on distributed Chroma, the engine behind Chroma Cloud, and on VecturaDB (requires a full-text indexed string property)                                              |
 
 ## Limitations
 
@@ -43,8 +43,9 @@ Notable Chroma connector functionality limitations.
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Empty arrays and lists      | Chroma does not store empty lists, so an empty array or list is returned as `null`.                                                               |
 | Array and list properties   | Require Chroma 1.5.0 or later.                                                                                                                    |
-| Chroma Cloud search results | A vector search returns at most 300 results (`Skip` included), which is the default Chroma Cloud quota. Requesting more results fails with a quota error. |
 | Ordering                    | Ordering of results is not supported.                                                                                                             |
+| Null values                 | Chroma metadata has no null values, so a data property set to `null` is not stored, and is read back as `null`.                                   |
+| Storage names               | A storage name cannot be empty, or start with `#`, `$` or `chroma:`.                                                                              |
 
 ## Getting started
 
@@ -55,7 +56,7 @@ dotnet add package CommunityToolkit.VectorData.Chroma --prerelease
 ```
 
 You can add the vector store to the dependency injection container available on the `KernelBuilder` or to the `IServiceCollection` dependency injection container using extension methods provided by the connector package.
-The connection string is either the URI of the Chroma server, or `Endpoint=...;Token=...;Tenant=...;Database=...` (for example, for Chroma Cloud).
+The connection string is either the URI of the Chroma server, or `Endpoint=...;Token=...;Tenant=...;Database=...`, with `Distributed=true` for distributed Chroma.
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
@@ -170,6 +171,14 @@ public class Hotel
     "embedding": [0.9, 0.1, 0.1, 0.1]
 }
 ```
+
+## Hybrid search
+
+`HybridSearchAsync` combines dense vector search with BM25 keyword search on a full-text indexed `string` property, applying the filter to both searches. The connector fuses the results with Reciprocal Rank Fusion (RRF, `k = 60`). Higher scores rank higher, and score thresholds are lower bounds. The keywords are analyzed together as one text.
+
+Hybrid search needs the BM25 indexes of distributed Chroma, the engine behind Chroma Cloud, or of [VecturaDB](https://github.com/VecturaDB/VecturaDB), which has them on a single node. For distributed Chroma, set `Distributed=true` in the connection string, or call `WithDistributedChroma()` on the `ChromaConfigurationOptions`. VecturaDB declares them, so it needs no setting.
+
+Each search ranks `top + Skip` candidates. When the connector creates a collection on such a server, it also creates a BM25 index for each full-text indexed `string` property. The collection exposes `IKeywordHybridSearchable<TRecord>` through `GetService` only on such a server, and only when its model contains a full-text indexed property. `HybridSearchAsync` throws when the collection has no BM25 index, for example on a single Chroma server.
 
 ::: zone-end
 ::: zone pivot="programming-language-python"
