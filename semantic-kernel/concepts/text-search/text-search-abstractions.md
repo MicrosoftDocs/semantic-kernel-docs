@@ -5,7 +5,7 @@ zone_pivot_groups: programming-languages
 author: sdgilley
 ms.topic: article
 ms.author: sgilley
-ms.date: 07/10/2024
+ms.date: 12/15/2026
 ms.service: semantic-kernel
 ---
 
@@ -19,6 +19,10 @@ To meet this requirement the Semantic Kernel provides a Text Search abstraction 
 > Search for image content or audio content is not currently supported.
 
 ::: zone pivot="programming-language-csharp"
+
+> [!IMPORTANT]
+> The samples on this page use `BingTextSearch`, which calls the Bing Search APIs. Those APIs were [retired on August 11, 2025](/lifecycle/announcements/bing-search-api-retirement), so the samples don't run as written. For grounding with web data from Microsoft, use [Microsoft Web IQ](/web-iq/), which has a [.NET SDK](/web-iq/integrations/sdk).
+
 ## Text search abstraction
 
 The Semantic Kernel text search abstractions provides three methods:

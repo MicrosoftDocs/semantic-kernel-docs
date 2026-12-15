@@ -5,7 +5,7 @@ zone_pivot_groups: programming-languages
 author: sdgilley
 ms.topic: article
 ms.author: sgilley
-ms.date: 07/10/2024
+ms.date: 12/15/2026
 ms.service: semantic-kernel
 ---
 
@@ -19,6 +19,9 @@ Once we have a Text Search plugin, we can use it to add relevant information to 
 Creating a plugin from Text Search is a simple process, which we will explain below.
 
 ::: zone pivot="programming-language-csharp"
+
+> [!IMPORTANT]
+> The samples on this page use `BingTextSearch`, which calls the Bing Search APIs. Those APIs were [retired on August 11, 2025](/lifecycle/announcements/bing-search-api-retirement), so the samples don't run as written. For grounding with web data from Microsoft, use [Microsoft Web IQ](/web-iq/), which has a [.NET SDK](/web-iq/integrations/sdk).
 
 > [!TIP]
 > To run the samples shown on this page go to [GettingStartedWithTextSearch/Step2_Search_For_RAG.cs](https://github.com/microsoft/semantic-kernel/blob/main/dotnet/samples/GettingStartedWithTextSearch/Step2_Search_For_RAG.cs).
