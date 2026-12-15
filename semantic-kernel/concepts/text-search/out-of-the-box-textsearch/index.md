@@ -1,10 +1,10 @@
 ---
 title: Out-of-the-box Text Search (Preview)
 description: Out-of-the-box Text Search
-author: markwallace
+author: sdgilley
 ms.topic: article
-ms.author: markwallace
-ms.date: 10/21/2024
+ms.author: sgilley
+ms.date: 12/15/2026
 ms.service: semantic-kernel
 ---
 # Out-of-the-box Text Search (Preview)
@@ -16,6 +16,9 @@ Semantic Kernel provides a number of out-of-the-box Text Search integrations mak
 
 | Text Search                                    |  C#       | Python          | Java           |
 |------------------------------------------------|-----------|:---------------:|:---------------:|
-| [Bing](./bing-textsearch.md)                   | ✅        | In Development  | In Development |
+| [Bing](./bing-textsearch.md) (retired)         | Retired   | Retired         | Retired        |
 | [Google](./google-textsearch.md)               | ✅        | In Development  | In Development |
 | [Vector Store](./vectorstore-textsearch.md)    | ✅        | In Development  | In Development |
+
+> [!NOTE]
+> Bing text search uses the Bing Search APIs, which were [retired on August 11, 2025](/lifecycle/announcements/bing-search-api-retirement). For grounding with web data from Microsoft, use [Microsoft Web IQ](/web-iq/), which has a [.NET SDK](/web-iq/integrations/sdk).

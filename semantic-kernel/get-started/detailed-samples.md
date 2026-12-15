@@ -2,9 +2,9 @@
 title: In-depth Semantic Kernel Demos
 description: Go deeper with additional Demos to learn how to use Semantic Kernel. 
 zone_pivot_groups: programming-languages
-author: sophialagerkranspandey          
+author: sdgilley          
 ms.topic: tutorial
-ms.author: sopand
+ms.author: sgilley
 ms.date: 07/11/2023
 ms.service: semantic-kernel
 ---

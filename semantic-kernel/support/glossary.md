@@ -1,9 +1,9 @@
 ---
 title: Glossary for Semantic Kernel
 description: Glossary for Semantic Kernel
-author: sophialagerkranspandey
+author: sdgilley
 ms.topic: article
-ms.author: sopand
+ms.author: sgilley
 ms.date: 02/07/2023
 ms.service: semantic-kernel 
 ---

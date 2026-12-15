@@ -2,9 +2,9 @@
 title: Exploring the Semantic Kernel ChatCompletionAgent
 description: An exploration of the definition, behaviors, and usage patterns for a Chat Completion Agent
 zone_pivot_groups: programming-languages
-author: crickman
+author: sdgilley
 ms.topic: tutorial
-ms.author: crickman
+ms.author: sgilley
 ms.date: 09/13/2024
 ms.service: semantic-kernel
 ---

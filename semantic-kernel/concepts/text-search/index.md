@@ -2,10 +2,10 @@
 title: Text Search with Semantic Kernel (Preview)
 description: Describes what a Semantic Kernel Text Search is, an provides a basic example of how to use one and how to get started.
 zone_pivot_groups: programming-languages
-author: markwallace
+author: sdgilley
 ms.topic: article
-ms.author: markwallace
-ms.date: 07/10/2024
+ms.author: sgilley
+ms.date: 12/15/2026
 ms.service: semantic-kernel
 ---
 
@@ -54,9 +54,12 @@ ability to do this easily out of the box. See the following tips for more inform
 
 ::: zone pivot="programming-language-csharp"
 
+> [!IMPORTANT]
+> `BingTextSearch` uses the Bing Search APIs, which were [retired on August 11, 2025](/lifecycle/announcements/bing-search-api-retirement), so it no longer works. For grounding with web data from Microsoft, use [Microsoft Web IQ](/web-iq/), which has a [.NET SDK](/web-iq/integrations/sdk).
+
 ## Implementing RAG using web text search
 
-In the following sample code you can choose between using Bing or Google to perform web search operations.
+The following sample code uses Google to perform web search operations.
 
 > [!TIP]
 > To run the samples shown on this page go to [GettingStartedWithTextSearch/Step1_Web_Search.cs](https://github.com/microsoft/semantic-kernel/blob/main/dotnet/samples/GettingStartedWithTextSearch/Step1_Web_Search.cs).
@@ -73,25 +76,6 @@ Later samples show how to address these limitations.
 >
 > `dotnet add package Microsoft.SemanticKernel`<br>
 > `dotnet add package Microsoft.SemanticKernel.Plugins.Web`
-
-#### Bing web search
-
-```csharp
-using Microsoft.SemanticKernel.Data;
-using Microsoft.SemanticKernel.Plugins.Web.Bing;
-
-// Create an ITextSearch instance using Bing search
-var textSearch = new BingTextSearch(apiKey: "<Your Bing API Key>");
-
-var query = "What is the Semantic Kernel?";
-
-// Search and return results
-KernelSearchResults<string> searchResults = await textSearch.SearchAsync(query, new() { Top = 4 });
-await foreach (string result in searchResults.Results)
-{
-    Console.WriteLine(result);
-}
-```
 
 #### Google web search
 
@@ -130,33 +114,6 @@ The sample code below shows how to achieve this:
 5. Invoke the prompt and display the response.
 
 The model will provide a response that is grounded in the latest information available from a web search.
-
-#### Bing web search
-
-```csharp
-using Microsoft.SemanticKernel.Data;
-using Microsoft.SemanticKernel.Plugins.Web.Bing;
-
-// Create a kernel with OpenAI chat completion
-IKernelBuilder kernelBuilder = Kernel.CreateBuilder();
-kernelBuilder.AddOpenAIChatCompletion(
-        modelId: "gpt-4o",
-        apiKey: "<Your OpenAI API Key>");
-Kernel kernel = kernelBuilder.Build();
-
-// Create a text search using Bing search
-var textSearch = new BingTextSearch(apiKey: "<Your Bing API Key>");
-
-// Build a text search plugin with Bing search and add to the kernel
-var searchPlugin = textSearch.CreateWithSearch("SearchPlugin");
-kernel.Plugins.Add(searchPlugin);
-
-// Invoke prompt and use text search plugin to provide grounding information
-var query = "What is the Semantic Kernel?";
-var prompt = "{{SearchPlugin.Search $query}}. {{$query}}";
-KernelArguments arguments = new() { { "query", query } };
-Console.WriteLine(await kernel.InvokePromptAsync(prompt, arguments));
-```
 
 #### Google web search
 

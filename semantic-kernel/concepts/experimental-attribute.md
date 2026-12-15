@@ -2,9 +2,9 @@
 title: Understanding the Experimental Attribute in Semantic Kernel
 description: Learn about experimental attribute in Semantic Kernel, why they exist, and how to use them.
 zone_pivot_groups: programming-languages
-author: shethaadit
+author: sdgilley
 ms.topic: article
-ms.author: shethaadit
+ms.author: sgilley
 ms.date: 02/21/2025
 ms.service: semantic-kernel
 ---

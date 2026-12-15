@@ -2,9 +2,9 @@
 title: How to Stream Agent Responses.
 description: Describes how to utilize streamed responses for agents and agent chat.
 zone_pivot_groups: programming-languages
-author: crickman
+author: sdgilley
 ms.topic: tutorial
-ms.author: crickman
+ms.author: sgilley
 ms.date: 09/13/2024
 ms.service: semantic-kernel
 ---
