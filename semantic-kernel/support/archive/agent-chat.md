@@ -2,9 +2,9 @@
 title: Exploring Agent Collaboration in Agent Chat (Experimental)
 description: An exploration of defining and managing agent collaboration via Agent Chat.
 zone_pivot_groups: programming-languages
-author: crickman
+author: sdgilley
 ms.topic: tutorial
-ms.author: crickman
+ms.author: sgilley
 ms.date: 09/13/2024
 ms.service: semantic-kernel
 ---

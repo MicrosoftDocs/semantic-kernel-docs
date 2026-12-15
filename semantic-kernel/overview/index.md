@@ -1,9 +1,9 @@
 ---
 title: Introduction to Semantic Kernel
 description: Learn about Semantic Kernel
-author: sophialagerkranspandey
+author: sdgilley
 ms.topic: reference
-ms.author: sopand
+ms.author: sgilley
 ms.date: 07/11/2023
 ms.service: semantic-kernel
 ---

@@ -1,9 +1,9 @@
 ---
 title: AI Integrations for Semantic Kernel 
 description: Learn which features are available for C#, Python, and Java through integrations.
-author: sophialagerkranspandey
+author: sdgilley
 ms.topic: reference
-ms.author: sopand
+ms.author: sgilley
 ms.date: 07/11/2023
 ms.service: semantic-kernel
 ---

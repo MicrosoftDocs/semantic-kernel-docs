@@ -2,9 +2,9 @@
 title: AzureAIAgent Foundry GA Migration Guide
 description: Describes the steps for developers to update their usage of AzureAIAgent for a GA Foundry Project.
 zone_pivot_groups: programming-languages
-author: crickman
+author: sdgilley
 ms.topic: article
-ms.author: crickman
+ms.author: sgilley
 ms.date: 05/16/2025
 ms.service: semantic-kernel
 ---

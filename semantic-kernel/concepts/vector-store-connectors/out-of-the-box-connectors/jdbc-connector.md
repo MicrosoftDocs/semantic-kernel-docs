@@ -2,9 +2,9 @@
 title: Using the Semantic Kernel JDBC Vector Store connector in Java (Experimental)
 description: Contains information on how to use a Semantic Kernel Vector store connector to access and manipulate data in JDBC for Java.
 zone_pivot_groups: programming-languages
-author: milderhc
+author: sdgilley
 ms.topic: article
-ms.author: milderhc
+ms.author: sgilley
 ms.date: 10/11/2024
 ms.service: semantic-kernel
 ---

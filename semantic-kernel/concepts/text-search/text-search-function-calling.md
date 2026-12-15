@@ -2,10 +2,10 @@
 title: Semantic Kernel Text Search Function Calling (Preview)
 description: Describes how to use Semantic Kernel search plugins with function calling.
 zone_pivot_groups: programming-languages
-author: markwallace
+author: sdgilley
 ms.topic: article
-ms.author: markwallace
-ms.date: 07/10/2024
+ms.author: sgilley
+ms.date: 12/15/2026
 ms.service: semantic-kernel
 ---
 
@@ -16,6 +16,10 @@ The user ask could be long and may span multiple topics or there may be multiple
 For either of these scenarios it can be useful to allow the AI model to extract the search query or queries from the user ask and use function calling to retrieve the relevant information it needs.
 
 ::: zone pivot="programming-language-csharp"
+
+> [!IMPORTANT]
+> The samples on this page use `BingTextSearch`, which calls the Bing Search APIs. Those APIs were [retired on August 11, 2025](/lifecycle/announcements/bing-search-api-retirement), so the samples don't run as written. For grounding with web data from Microsoft, use [Microsoft Web IQ](/web-iq/), which has a [.NET SDK](/web-iq/integrations/sdk).
+
 > [!TIP]
 > To run the samples shown on this page go to [GettingStartedWithTextSearch/Step3_Search_With_FunctionCalling.cs](https://github.com/microsoft/semantic-kernel/blob/main/dotnet/samples/GettingStartedWithTextSearch/Step3_Search_With_FunctionCalling.cs).
 
