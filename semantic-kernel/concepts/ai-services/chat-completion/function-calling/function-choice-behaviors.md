@@ -774,16 +774,16 @@ Certain aspects of the function choice behaviors can be configured through optio
 - **AllowParallelCalls**: This option allows the AI model to choose multiple functions in one request. Some AI models may not support this feature; in such cases, the option will have no effect.
     By default, this option is set to null, indicating that the AI model's default behavior will be used.
   
-      The following table summarizes the effects of various combinations of the AllowParallelCalls and AllowConcurrentInvocation options:
+  The following table summarizes the effects of various combinations of the AllowParallelCalls and AllowConcurrentInvocation options:
 
-      | AllowParallelCalls  | AllowConcurrentInvocation | # of functions chosen per AI roundtrip  | Concurrent Invocation by SK |
-      |---------------------|---------------------------|-----------------------------------------|-----------------------|
-      | false               | false                     | one                                     | false                 |
-      | false               | true                      | one                                     | false*                |
-      | true                | false                     | multiple                                | false                 |
-      | true                | true                      | multiple                                | true                  |
+  | AllowParallelCalls  | AllowConcurrentInvocation | # of functions chosen per AI roundtrip  | Concurrent Invocation by SK |
+  |---------------------|---------------------------|-----------------------------------------|-----------------------|
+  | false               | false                     | one                                     | false                 |
+  | false               | true                      | one                                     | false*                |
+  | true                | false                     | multiple                                | false                 |
+  | true                | true                      | multiple                                | true                  |
 
-      `*` There's only one function to invoke
+  `*` There's only one function to invoke
 
 ::: zone-end
 
