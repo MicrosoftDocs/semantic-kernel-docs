@@ -172,9 +172,50 @@ By combining these memory features, agents can provide a more personalized and c
 
 ::: zone pivot="programming-language-python"
 
-## Coming Soon
+## Using ClickHouse Loom for Agent memory
 
-More information coming soon.
+[ClickHouse Loom](https://github.com/ClickHouse/loom) is an open source, self-hosted server that keeps agent memory, documents and an index of your code on one ClickHouse database. Its Python SDK provides `loom_plugin`, which returns a `KernelPlugin` named `Loom` that an agent calls as tools to recall memories, search documents and look up indexed code. Embedding and search run on the Loom server, so the agent needs no vector store of its own.
+
+Install the SDK with the Semantic Kernel extra:
+
+```bash
+pip install "clickhouse-loom[semantic-kernel] @ git+https://github.com/ClickHouse/loom.git#subdirectory=sdk/python"
+```
+
+The SDK reads the server address from `LOOM_BASE_URL` and the key from `LOOM_API_KEY`. Replace `acme` and `support` with your organization and namespace, and `repo` with the namespace of the indexed repository.
+
+```python
+from semantic_kernel.agents import ChatCompletionAgent
+from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
+
+from loom import Agent
+from loom.integrations.semantic_kernel import loom_plugin
+
+
+async def answer(user_id: str, question: str) -> str:
+    async with Agent(org="acme", namespace="support") as loom_agent:
+        plugin = loom_plugin(
+            loom_agent,
+            user_id=user_id,
+            code_namespace="repo",
+            only=["loom_recall", "loom_search_documents", "loom_code_lookup"],
+        )
+        agent = ChatCompletionAgent(
+            service=OpenAIChatCompletion(),
+            name="helper",
+            instructions="Search memory and documents before answering, and look up indexed code before describing how it behaves.",
+            plugins=[plugin],
+        )
+        response = await agent.get_response(question)
+        return response.message.content
+```
+
+Semantic Kernel calls the functions as `Loom-loom_recall`, `Loom-loom_search_documents` and `Loom-loom_code_lookup`. `user_id`, `session_id` and `run_id` bind every call to one scope, and `only=[...]` keeps a subset of the functions. The same plugin can be added to a kernel with `kernel.add_plugin(plugin)`.
+
+## Next steps
+
+> [!div class="nextstepaction"]
+> [ClickHouse Loom Semantic Kernel guide](https://github.com/ClickHouse/loom/blob/main/docs/features/integrations/frameworks.md#semantic-kernel)
 
 ::: zone-end
 
